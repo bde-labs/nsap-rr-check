@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+python3 -B -m unittest discover
+clean=$(python3 -B -m nsap_rr_check samples/clean.txt)
+[ "$clean" = 'nsap:a1b2c3d4' ]
+status=0
+failing=$(python3 -B -m nsap_rr_check samples/failing.txt) || status=$?
+[ "$status" -eq 1 ]
+[ "$failing" = 'error bad-length' ]
+python3 -B - <<'PY'
+from nsap_rr_check.hygiene import project_tree_problem
+
+problem = project_tree_problem('.')
+if problem:
+    raise SystemExit(problem)
+PY
