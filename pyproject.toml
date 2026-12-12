@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nsap-rr-check"
+version = "0.1.0"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+description = "Check one saved NSAP line for a 0x prefix, hex digits, and an even length."
+keywords = ["nsap", "dns", "rfc1706", "hex", "presentation", "checker"]
+
+[project.scripts]
+nsap-rr-check = "nsap_rr_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/nsap-rr-check"
+Repository = "https://github.com/bde-labs/nsap-rr-check"
+Issues = "https://github.com/bde-labs/nsap-rr-check/issues"
+
+[tool.setuptools]
+packages = ["nsap_rr_check"]
